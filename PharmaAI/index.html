@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Pharma AI</title>
+</head>
+
+<body>
+
+<h1>Pharma AI</h1>
+
+<input
+id="question"
+style="width:600px"
+placeholder="Ask a pharmaceutical question..."
+>
+
+<button onclick="askAI()">
+Ask
+</button>
+
+<hr>
+
+<div id="answer"></div>
+
+<script>
+
+async function askAI(){
+
+    let question =
+        document.getElementById("question").value;
+
+    let response =
+        await fetch(
+            "http://127.0.0.1:5000/ask",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    question:question
+                })
+            }
+        );
+
+    let data =
+        await response.json();
+
+    document.getElementById("answer").innerText =
+        data.answer;
+}
+
+</script>
+
+</body>
+
+</html>
